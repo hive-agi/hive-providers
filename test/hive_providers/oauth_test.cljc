@@ -179,6 +179,16 @@
     (is (= 50000 (:expires-at-ms t)))
     (is (= 50 (:expires_at (vendor/token->kimi t {:x 1}))))))
 
+(deftest kimi-slot-golden-hash
+  (testing "the global slot is the one the Kimi Code CLI writes"
+    (is (= "kimi-code-env-0e4f99c69cc27850" (vendor/kimi-slot :global))))
+  (testing "the hash input is the compact JSON of oauthHost then baseUrl"
+    (with-redefs [vendor/kimi-regions
+                  (assoc vendor/kimi-regions
+                         :golden {:oauth-host "https://auth.example.test"
+                                  :base-url   "https://api.example.test/v1"})]
+      (is (= "kimi-code-env-ce535bc545683646" (vendor/kimi-slot :golden))))))
+
 (deftest client-registry
   (is (= "app_EMoamEEZ73f0CkXaXp7hrann" (:client-id (r/value (clients/client :openai/codex)))))
   (is (= :oauth/unknown-client (:error (clients/client :nope))))
