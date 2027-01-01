@@ -1,5 +1,14 @@
 # hive-providers
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-providers.svg)](https://clojars.org/io.github.hive-agi/hive-providers)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-providers)](https://cljdoc.org/d/io.github.hive-agi/hive-providers/CURRENT)
+[![release](https://github.com/hive-agi/hive-providers/actions/workflows/release.yml/badge.svg)](https://github.com/hive-agi/hive-providers/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+<!-- /hive-badges -->
+
 OAuth 2.0 and OpenAI-compatible LLM providers for Clojure harnesses, in one
 self-contained `.cljc` library that reads on every major Clojure dialect.
 
